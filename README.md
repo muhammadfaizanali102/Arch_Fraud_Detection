@@ -1,6 +1,6 @@
 # Credit Card Fraud Detection
 
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=flat&logo=linkedin)](https://www.linkedin.com/in/your-profile)
+[![LinkedIn])](https://www.linkedin.com/in/your-profile)
 [![GitHub](https://img.shields.io/badge/GitHub-Arch__Fraud__Detection-181717?style=flat&logo=github)](https://github.com/muhammadfaizanali102/Arch_Fraud_Detection)
 [![Python](https://img.shields.io/badge/Python-3.13-3776AB?style=flat&logo=python&logoColor=white)](https://www.python.org/)
 [![scikit-learn](https://img.shields.io/badge/scikit--learn-1.8.0-F7931E?style=flat&logo=scikit-learn&logoColor=white)](https://scikit-learn.org/)
@@ -132,14 +132,6 @@ Arch_Fraud_Detection/
 ├── requirements.txt
 ├── README.md
 ├── .gitignore
-├── credit_card_fraud_detection_graphs.png
-└── charts/
-    ├── 01_class_balance.png
-    ├── 02_transaction_amount_distribution.png
-    ├── 03_confusion_matrix.png
-    ├── 04_roc_curve.png
-    ├── 05_pr_curve.png
-    ├── 06_feature_importance.png
-    ├── model_metrics.csv
-    └── run_summary.txt
+└── charts/          # all evaluation figures         
+    
 ```
