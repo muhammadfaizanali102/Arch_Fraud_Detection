@@ -132,6 +132,8 @@ Arch_Fraud_Detection/
 ├── requirements.txt
 ├── README.md
 ├── .gitignore
+├──report/
+│   └── Muhammad Faizan Ali_Fraud_Detection_Report.pdf
 └── charts/          # all evaluation figures         
     
 ```
