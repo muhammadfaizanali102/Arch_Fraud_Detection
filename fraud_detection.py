@@ -216,69 +216,62 @@ def main():
     print("\\nModel comparison:\\n", metrics.to_string(index=False))
     metrics.to_csv(CHART_DIR / "model_metrics.csv", index=False)
 
-    # Class distribution chart
+    # 1. Class balance analysis (side-by-side count and percentage)
     counts = y.value_counts().reindex([0, 1], fill_value=0)
-    fig, ax = plt.subplots(figsize=(6, 4))
-    ax.bar(["Legitimate", "Fraud"], counts.values)
-    ax.set_title("Transaction class distribution")
-    ax.set_ylabel("Number of transactions")
-    fig.tight_layout()
-    fig.savefig(CHART_DIR / "01_class_distribution.png", dpi=160)
-    plt.close(fig)
-
-    # Class imbalance analysis (side-by-side count and percentage)
-    fig, (ax_count, ax_pct) = plt.subplots(1, 2, figsize=(11, 4.8))
+    fig, (ax_count, ax_pct) = plt.subplots(1, 2, figsize=(6.0, 3.0))
     plot_class_imbalance_panels(ax_count, ax_pct, counts)
-    fig.suptitle("The data is extremely imbalanced", fontsize=14, fontweight="bold", y=0.97)
+    fig.suptitle("The data is extremely imbalanced", fontsize=12, fontweight="bold", y=0.98)
     fig.text(
-        0.5, 0.02, "Figure: The classes are extremely imbalanced.",
-        ha="center", fontsize=10, style="italic", color="#475569"
+        0.5, 0.01, "Figure: The classes are extremely imbalanced.",
+        ha="center", fontsize=8.5, style="italic", color="#475569"
     )
-    fig.subplots_adjust(top=0.84, bottom=0.14, left=0.08, right=0.97, wspace=0.28)
-    fig.savefig(CHART_DIR / "class_imbalance_analysis.png", dpi=160)
+    fig.subplots_adjust(top=0.82, bottom=0.16, left=0.11, right=0.98, wspace=0.34)
+    fig.savefig(CHART_DIR / "01_class_balance.png", dpi=200, bbox_inches="tight", pad_inches=0.12)
     plt.close(fig)
 
-    # Transaction amount distribution by class (log scale)
-    fig, ax = plt.subplots(figsize=(7, 4.5))
+    # 2. Transaction amount distribution by class (log scale)
+    fig, ax = plt.subplots(figsize=(6.0, 4.0))
     plot_amount_distribution(ax, df)
     fig.tight_layout()
-    fig.savefig(CHART_DIR / "transaction_amount_distribution_by_class.png", dpi=160)
+    fig.savefig(CHART_DIR / "02_transaction_amount_distribution.png", dpi=200, bbox_inches="tight", pad_inches=0.12)
     plt.close(fig)
 
-    # Select the model with the highest F1-score for the confusion matrix.
+    # 3. Confusion matrix for the model with the highest F1-score
     best_name = metrics.sort_values("F1", ascending=False).iloc[0]["Model"]
     best_pred = predictions[best_name]
-    fig, ax = plt.subplots(figsize=(5.5, 4.5))
+    fig, ax = plt.subplots(figsize=(6.0, 4.5))
     plot_confusion_matrix(ax, y_test, best_pred, f"Confusion Matrix - {best_name}")
     fig.tight_layout()
-    fig.savefig(CHART_DIR / "02_confusion_matrix.png", dpi=160)
+    fig.savefig(CHART_DIR / "03_confusion_matrix.png", dpi=200, bbox_inches="tight", pad_inches=0.12)
     plt.close(fig)
 
-    fig, ax = plt.subplots(figsize=(6, 4.5))
+    # 4. ROC curve comparison
+    fig, ax = plt.subplots(figsize=(6.0, 4.5))
     for name, prob in probabilities.items():
         RocCurveDisplay.from_predictions(y_test, prob, name=name, ax=ax)
     ax.set_title("ROC curve comparison")
     fig.tight_layout()
-    fig.savefig(CHART_DIR / "03_roc_curve.png", dpi=160)
+    fig.savefig(CHART_DIR / "04_roc_curve.png", dpi=200)
     plt.close(fig)
 
-    fig, ax = plt.subplots(figsize=(6, 4.5))
+    # 5. Precision-Recall curve comparison
+    fig, ax = plt.subplots(figsize=(6.0, 4.5))
     for name, prob in probabilities.items():
         PrecisionRecallDisplay.from_predictions(y_test, prob, name=name, ax=ax)
     ax.set_title("Precision-recall curve comparison")
     fig.tight_layout()
-    fig.savefig(CHART_DIR / "04_precision_recall_curve.png", dpi=160)
+    fig.savefig(CHART_DIR / "05_pr_curve.png", dpi=200)
     plt.close(fig)
 
-    # Feature importance from the fitted Random Forest pipeline.
+    # 6. Feature importance from the fitted Random Forest pipeline
     rf = models["Random Forest"].named_steps["classifier"]
     importance = pd.Series(rf.feature_importances_, index=X.columns).nlargest(10)
-    fig, ax = plt.subplots(figsize=(6, 4.5))
-    importance.sort_values().plot(kind="barh", ax=ax)
+    fig, ax = plt.subplots(figsize=(6.0, 4.5))
+    importance.sort_values().plot(kind="barh", ax=ax, color="#1d4ed8")
     ax.set_title("Ten most influential features (Random Forest)")
     ax.set_xlabel("Feature importance")
     fig.tight_layout()
-    fig.savefig(CHART_DIR / "05_feature_importance.png", dpi=160)
+    fig.savefig(CHART_DIR / "06_feature_importance.png", dpi=200, bbox_inches="tight", pad_inches=0.12)
     plt.close(fig)
 
     # Combined dashboard (7 panels in a 4x2 grid with no empty subplot areas)
@@ -313,8 +306,7 @@ def main():
     fig.suptitle("Credit Card Fraud Detection Dashboard", fontsize=15, fontweight="bold", y=0.985)
     fig.subplots_adjust(top=0.94, bottom=0.04, left=0.10, right=0.96)
     dashboard_path = ROOT / "credit_card_fraud_detection_graphs.png"
-    fig.savefig(dashboard_path, dpi=160)
-    fig.savefig(CHART_DIR / "credit_card_fraud_detection_graphs.png", dpi=160)
+    fig.savefig(dashboard_path, dpi=200)
     plt.close(fig)
 
     with open(CHART_DIR / "run_summary.txt", "w", encoding="utf-8") as f:

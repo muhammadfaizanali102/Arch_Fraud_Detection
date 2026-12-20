@@ -25,7 +25,7 @@ This project builds a leakage-free machine learning workflow to identify fraudul
 
 Out of `80,000` cleaned transactions in `creditcard_alternative.csv`, `79,824` (`99.78%`) are legitimate and only `176` (`0.22%`) are fraudulent. Because fraud is so rare, accuracy alone is misleading—a model predicting every transaction as legitimate would score `99.78%` accuracy while catching `0%` of fraud.
 
-![Class Imbalance Analysis](charts/class_imbalance_analysis.png)
+<img src="charts/01_class_balance.png" width="700" alt="Class Balance">
 
 ---
 
@@ -74,27 +74,25 @@ Model performance on the `30%` stratified test set (`23,947` legitimate, `53` fr
 
 ### Confusion Matrix
 
-![Confusion Matrix - Random Forest](charts/02_confusion_matrix.png)
+<img src="charts/03_confusion_matrix.png" width="700" alt="Confusion Matrix">
 
 ### ROC Curve
 
-![ROC Curve Comparison](charts/03_roc_curve.png)
+<img src="charts/04_roc_curve.png" width="700" alt="ROC Curve">
 
 ### Precision-Recall Curve
 
-![Precision-Recall Curve Comparison](charts/04_precision_recall_curve.png)
+<img src="charts/05_pr_curve.png" width="700" alt="Precision-Recall Curve">
 
 ### Feature Importance
 
-![Ten Most Influential Features](charts/05_feature_importance.png)
+<img src="charts/06_feature_importance.png" width="700" alt="Feature Importance">
 
----
-
-## Transaction Amount Distribution
+### Transaction Amount Distribution
 
 Comparing positive transaction amounts on a logarithmic scale (normalized by density) shows that fraudulent transactions (`#E88D8D`) cluster more heavily at smaller amounts (peaking around `0.7`–`2`), whereas legitimate transactions (`#63B7BE`) spread more evenly across low and moderate amounts.
 
-![Transaction Amount Distribution](charts/transaction_amount_distribution_by_class.png)
+<img src="charts/02_transaction_amount_distribution.png" width="700" alt="Transaction Amount Distribution">
 
 ---
 
@@ -136,14 +134,12 @@ Arch_Fraud_Detection/
 ├── .gitignore
 ├── credit_card_fraud_detection_graphs.png
 └── charts/
-    ├── 01_class_distribution.png
-    ├── 02_confusion_matrix.png
-    ├── 03_roc_curve.png
-    ├── 04_precision_recall_curve.png
-    ├── 05_feature_importance.png
-    ├── class_imbalance_analysis.png
-    ├── transaction_amount_distribution_by_class.png
-    ├── credit_card_fraud_detection_graphs.png
+    ├── 01_class_balance.png
+    ├── 02_transaction_amount_distribution.png
+    ├── 03_confusion_matrix.png
+    ├── 04_roc_curve.png
+    ├── 05_pr_curve.png
+    ├── 06_feature_importance.png
     ├── model_metrics.csv
     └── run_summary.txt
 ```
