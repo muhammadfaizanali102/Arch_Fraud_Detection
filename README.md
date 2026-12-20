@@ -1,6 +1,6 @@
 # Credit Card Fraud Detection
 
-[![LinkedIn])](https://www.linkedin.com/in/your-profile)
+[![LinkedIn])](www.linkedin.com/in/muhammadfaizan-ali-466559446)
 [![GitHub](https://img.shields.io/badge/GitHub-Arch__Fraud__Detection-181717?style=flat&logo=github)](https://github.com/muhammadfaizanali102/Arch_Fraud_Detection)
 [![Python](https://img.shields.io/badge/Python-3.13-3776AB?style=flat&logo=python&logoColor=white)](https://www.python.org/)
 [![scikit-learn](https://img.shields.io/badge/scikit--learn-1.8.0-F7931E?style=flat&logo=scikit-learn&logoColor=white)](https://scikit-learn.org/)
